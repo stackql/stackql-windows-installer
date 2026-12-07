@@ -15,7 +15,7 @@ This repository builds and publishes the StackQL Windows MSI, ZIP containing `st
 
 - Follow the [prerequisites](README.md#prerequisites), including the build environment notes. The scripts target Windows with PowerShell 5.1 or later and WiX v4 or later.
 - Run the root PowerShell scripts from the repository root.
-- `downloaded/`, `bin/`, and `msi/` contain ignored build inputs and outputs. Keep generated packages out of source control. `build.ps1` clears the contents of `bin/` and `msi/`.
+- `downloaded/`, `bin/`, and `msi/` contain ignored build inputs and outputs. Keep generated packages out of source control. After validating its arguments, `build.ps1` clears the contents of all three directories before release checks or downloads, creating missing directories.
 - `build.ps1` takes the StackQL release, the StackQL Workbench release and an optional `true` to sign. On every run it downloads into `downloaded/` the unsigned `stackql_windows_<architecture>` artifacts from the `stackql/stackql` `Build` run for that release, and the StackQL Workbench executables and their `.sha256` files from the given `stackql/stackql-workbench` release. Preserve its release, run, tag commit, digest, checksum, processor architecture and version checks.
 - StackQL Workbench carries its own version and icon. Do not stamp it with `rcedit`, keep it out of the ZIPs, and keep the `release.ps1` version checks on `stackql.exe`.
 - The Workbench Start Menu and desktop shortcuts use `inc/stackql-workbench.ico`, the Workbench icon with the AI Allowance starburst in the upper right corner. The command shell shortcuts keep `inc/stackql.ico`.

@@ -40,6 +40,8 @@ The StackQL release `v<version>` must exist in `stackql/stackql`, created from a
 
 The arguments are the StackQL release, the StackQL Workbench release, and `true` to sign. Both releases can be given with or without the leading `v`. Leave out `true` to build unsigned packages.
 
+After validating its arguments, the script clears all contents of `downloaded\`, `bin\` and `msi\` before checking releases or downloading inputs. Missing directories are created. Cleanup errors stop the build.
+
 Before the pause for the token, the script:
 
 1. checks that release `v1.1.959` exists in `stackql/stackql`, that build `959` of the `Build` workflow on `main` succeeded, and that the tag points at the commit it built

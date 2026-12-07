@@ -103,6 +103,15 @@ if ($Sign -notin @('', 'true', 'false')) {
 }
 $signing = $Sign -eq 'true'
 
+Write-Banner "Clearing downloaded, bin and msi directories"
+foreach ($directory in @('downloaded', 'bin', 'msi')) {
+    if (Test-Path -LiteralPath ".\$directory") {
+        Get-ChildItem -LiteralPath ".\$directory" -Force | Remove-Item -Force -Recurse
+    } else {
+        New-Item -ItemType Directory -Path ".\$directory" | Out-Null
+    }
+}
+
 $gh = Get-Command gh -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($null -eq $gh) {
     throw "gh CLI not found. Install it from https://cli.github.com/ and run 'gh auth login'."
@@ -213,15 +222,6 @@ foreach ($architecture in $architectures) {
 if ($signing) {
     Write-Output "Binaries and packages will be signed. Ensure smart token is installed before pressing enter..."
     pause
-}
-
-Write-Banner "Clearing msi and bin directories"
-foreach ($directory in @('msi', 'bin')) {
-    if (Test-Path -LiteralPath ".\$directory") {
-        Get-ChildItem -LiteralPath ".\$directory" -Force | Remove-Item -Force -Recurse
-    } else {
-        New-Item -ItemType Directory -Path ".\$directory" | Out-Null
-    }
 }
 
 foreach ($architecture in $architectures) {
